@@ -14,14 +14,14 @@
 <!-- ================= ACCESS SCREEN ================= -->
 <div id="access" class="screen active">
   <div class="pass">
-    <div class="eyebrow">Harbor pass</div>
+    <div class="eyebrow">THNC Tracker</div>
     <h1 class="brand">Find My Way Back</h1>
-    <p class="sub">Enter the code from your rental ticket. We'll show you exactly where you are and where our dock is — the whole time you're out.</p>
+    <p class="sub">Select the dock code from the list below. We'll show you exactly where you are and where our dock is - the whole time you're out.</p>
 
-    <label class="field-label" for="codeInput">Rental code</label>
+    <label class="field-label" for="codeInput">Dock code</label>
     <input id="codeInput" type="text" maxlength="10" placeholder="e.g. DOCK1" autocomplete="off" autocapitalize="characters">
     <button id="goBtn">Start tracking</button>
-    <div id="accessError">That code isn't recognized. Check your ticket and try again.</div>
+    <div id="accessError">That code isn't recognized. Check your code and try again.</div>
 
     <div id="dockListWrap">
       <div class="dock-list-title">Our docks</div>
@@ -37,7 +37,7 @@
     <div id="staffPanel">
       <input id="staffCode" type="text" maxlength="10" placeholder="Enter a code, e.g. DOCK1" autocomplete="off" autocapitalize="characters">
       <div id="qrCanvasWrap"></div>
-      <div id="qrCaption">Print this and stick it on the boat. Scanning it opens this page and starts tracking automatically — no typing needed.</div>
+      <div id="qrCaption">Print this and stick it on the boat / clipboard. Scanning it opens this page and starts tracking automatically.</div>
     </div>
   </div>
 </div>
@@ -52,9 +52,9 @@
       <span class="dock-code" id="dockCodeLabel">CODE</span>
     </div>
     <div class="topbar-actions">
-      <a id="callBtn" href="tel:+14162033000">
+      <a id="callBtn" href="tel:+16474095238">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        Call office
+        Call for help
       </a>
       <button id="exitBtn">End trip</button>
     </div>
@@ -62,7 +62,7 @@
 
   <div id="zoneWarning">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
-    <span id="zoneWarningText">You've entered a restricted area — please head back to open water.</span>
+    <span id="zoneWarningText">You've entered a restricted area - please head back to open water.</span>
   </div>
 
   <button id="recenterBtn" class="locate-btn" title="Center on me">
@@ -109,7 +109,7 @@
       <span id="statusPill" class="pill-ok">Locating&hellip;</span>
       <div id="boundaryNote">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
-        Past our 1 nautical mile boundary — please head back
+        Past our 1 nautical mile boundary - please head back
       </div>
     </div>
   </div>

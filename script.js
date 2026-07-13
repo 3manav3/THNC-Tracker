@@ -1,9 +1,6 @@
 /* ======================================================================
    DOCK DIRECTORY
    ----------------------------------------------------------------------
-   Replace with your real dock locations. Each rental code the front
-   desk hands out should map to one of these entries. Add as many docks
-   as you operate.
    Get lat/lng for your dock by right-clicking the spot on Google Maps
    and copying the coordinates shown at the top of the menu.
    ====================================================================== */
@@ -16,21 +13,16 @@ const DOCKS = {
 };
 
 /* ----- Company settings ----- */
-const OFFICE_PHONE_TEL = "+14162033000";     // used by the Call office button (tel: link)
-const OFFICE_PHONE_DISPLAY = "416-203-3000";
+const OFFICE_PHONE_TEL = "+16474095238";     // used by the Call office button (tel: link)
+const OFFICE_PHONE_DISPLAY = "647-409-5238";
 const MAX_DISTANCE_M = 1852;                  // 1 nautical mile boundary
-const AVERAGE_SPEED_KMH = 10;                 // used only for the "time to return" estimate — adjust to your fleet's typical cruising speed
+const AVERAGE_SPEED_KMH = 10;                 // used only for the "time to return" estimate - adjust to your fleet's typical cruising speed
 
 /* ======================================================================
    RESTRICTED ZONES
    ----------------------------------------------------------------------
-   Any area boats should stay out of — shipping channels, swimming areas,
-   private docks, shallow water, etc. Each zone is a list of [lat, lng]
-   points tracing its outline (at least 3 points). Get points the same
-   way as dock coordinates: right-click each corner on Google Maps and
-   copy the coordinates shown.
-   The example below is a placeholder — replace it with your real zone(s),
-   or add more by copying the block and giving it a new name.
+   Each zone is a list of [lat, lng]points tracing its outline (at least 3 points). Get points the same
+   way as dock coordinates: right-click each corner on Google Maps and copy the coordinates shown.
    ====================================================================== */
 const RESTRICTED_ZONES = [
   {
