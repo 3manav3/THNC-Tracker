@@ -357,6 +357,37 @@ label.field-label{
 }
 .grid-label-lat{transform:translate(2px, -8px);}
 .grid-label-lng{transform:translate(-50%, -14px);}
+
+#zoneWarning{
+  position:absolute;
+  top:64px;
+  left:12px;
+  right:12px;
+  z-index:1000;
+  background:var(--coral);
+  color:#fff;
+  padding:12px 16px;
+  border-radius:8px;
+  display:none;
+  align-items:center;
+  gap:10px;
+  font-family:'Inter',sans-serif;
+  font-weight:600;
+  font-size:13px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.35);
+  animation:zoneSlideIn .25s ease;
+}
+#zoneWarning.show{display:flex;}
+#zoneWarning svg{width:20px;height:20px;flex-shrink:0;}
+
+@keyframes zoneSlideIn{
+  from{opacity:0; transform:translateY(-10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@media (min-width:640px){
+  #zoneWarning{left:16px;max-width:520px;}
+}
 #statusPill{
   display:inline-block;
   margin-top:2px;

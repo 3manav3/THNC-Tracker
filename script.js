@@ -21,10 +21,54 @@ const OFFICE_PHONE_DISPLAY = "416-203-3000";
 const MAX_DISTANCE_M = 1852;                  // 1 nautical mile boundary
 const AVERAGE_SPEED_KMH = 10;                 // used only for the "time to return" estimate — adjust to your fleet's typical cruising speed
 
+/* ======================================================================
+   RESTRICTED ZONES
+   ----------------------------------------------------------------------
+   Any area boats should stay out of — shipping channels, swimming areas,
+   private docks, shallow water, etc. Each zone is a list of [lat, lng]
+   points tracing its outline (at least 3 points). Get points the same
+   way as dock coordinates: right-click each corner on Google Maps and
+   copy the coordinates shown.
+   The example below is a placeholder — replace it with your real zone(s),
+   or add more by copying the block and giving it a new name.
+   ====================================================================== */
+const RESTRICTED_ZONES = [
+  {
+    name: "Airport Keep-Out Zone",
+    points: [
+      [43.632951, -79.390326],
+      [43.633781, -79.385792],
+      [43.631595, -79.383887],
+      [43.629275, -79.389473]
+    ]
+  },
+  {
+    name: "Airport Keep-Out Zone",
+    points: [
+      [43.628651, -79.403810],
+      [43.627118, -79.408648],
+      [43.625444, -79.407800],
+      [43.622256, -79.401972],
+      [43.623891, -79.398784]
+    ]
+  } /*,
+  {
+    name: "to test",
+    points: [
+      [43.638838448492706, -79.38826331269259],
+      [43.63983209277991, -79.38538202271972],
+      [43.63656230480505, -79.38863531023873],
+      [43.63707628026778, -79.38344087197783]
+    ]
+  }*/
+];
+
 let map, dockMarker, userMarker, dockLatLng, watchId, hasCenteredOnce = false;
 let routeLine = null;
 let gridLayer = null;
 let gridEnabled = false;
+let zonesLayer = null;
+let currentZoneName = null;
 
 const els = {
   access: document.getElementById('access'),
@@ -41,6 +85,8 @@ const els = {
   exitBtn: document.getElementById('exitBtn'),
   recenterBtn: document.getElementById('recenterBtn'),
   gridToggleBtn: document.getElementById('gridToggleBtn'),
+  zoneWarning: document.getElementById('zoneWarning'),
+  zoneWarningText: document.getElementById('zoneWarningText'),
   etaVal: document.getElementById('etaVal'),
   coordsVal: document.getElementById('coordsVal'),
   hud: document.getElementById('hud'),
@@ -93,6 +139,33 @@ function bearingDeg(lat1, lon1, lat2, lon2){
   return (toDeg(Math.atan2(y,x)) + 360) % 360;
 }
 
+function isInsideZone(lat, lng, points){
+  let inside = false;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i++){
+    const yi = points[i][0], xi = points[i][1];
+    const yj = points[j][0], xj = points[j][1];
+    const intersect = ((yi > lat) !== (yj > lat)) &&
+      (lng < (xj - xi) * (lat - yi) / (yj - yi) + xi);
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function checkRestrictedZones(lat, lng){
+  const hit = RESTRICTED_ZONES.find(zone => isInsideZone(lat, lng, zone.points));
+
+  if (hit){
+    if (currentZoneName !== hit.name){
+      currentZoneName = hit.name;
+      els.zoneWarningText.textContent = 'You\'ve entered a restricted area (' + hit.name + ') — please head back to open water.';
+    }
+    els.zoneWarning.classList.add('show');
+  } else {
+    currentZoneName = null;
+    els.zoneWarning.classList.remove('show');
+  }
+}
+
 function formatDistance(m){
   if (m < 1000) return Math.round(m) + ' m';
   return (m/1000).toFixed(2) + ' km';
@@ -140,6 +213,18 @@ function initMap(dock){
 
   dockLatLng = [dock.lat, dock.lng];
   dockMarker = L.marker(dockLatLng, {icon: dockIcon}).addTo(map);
+
+  zonesLayer = L.layerGroup().addTo(map);
+  RESTRICTED_ZONES.forEach(zone=>{
+    L.polygon(zone.points, {
+      color: '#E2583E',
+      weight: 2,
+      fillColor: '#E2583E',
+      fillOpacity: 0.25
+    }).addTo(zonesLayer).bindTooltip(zone.name, { permanent: false, direction: 'center' });
+  });
+  currentZoneName = null;
+  els.zoneWarning.classList.remove('show');
 
   map.on('moveend zoomend', drawChartGrid);
   if (gridEnabled) drawChartGrid();
@@ -260,6 +345,7 @@ function onPosition(pos){
   els.bearingVal.textContent = Math.round(bearing) + '\u00B0';
   els.etaVal.textContent = formatEta(dist);
   els.coordsVal.textContent = latitude.toFixed(5) + ', ' + longitude.toFixed(5);
+  checkRestrictedZones(latitude, longitude);
   els.needle.style.transform = 'rotate(' + bearing + 'deg)';
 
   if (dist > MAX_DISTANCE_M){
@@ -299,6 +385,8 @@ els.exitBtn.addEventListener('click', ()=>{
   userMarker = null;
   routeLine = null;
   hasCenteredOnce = false;
+  currentZoneName = null;
+  els.zoneWarning.classList.remove('show');
   els.codeInput.value = '';
   showScreen('access');
 });
