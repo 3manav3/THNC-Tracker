@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Find My Way Back — Dock Tracker</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= ACCESS SCREEN ================= -->
+<div id="access" class="screen active">
+  <div class="pass">
+    <div class="eyebrow">Harbor pass</div>
+    <h1 class="brand">Find My Way Back</h1>
+    <p class="sub">Enter the code from your rental ticket. We'll show you exactly where you are and where our dock is — the whole time you're out.</p>
+
+    <label class="field-label" for="codeInput">Rental code</label>
+    <input id="codeInput" type="text" maxlength="10" placeholder="e.g. DOCK1" autocomplete="off" autocapitalize="characters">
+    <button id="goBtn">Start tracking</button>
+    <div id="accessError">That code isn't recognized. Check your ticket and try again.</div>
+
+    <div id="dockListWrap">
+      <div class="dock-list-title">Our docks</div>
+      <ul id="dockList"></ul>
+    </div>
+
+    <div class="pass-footer">
+      <span>No app needed</span>
+      <span>Works on any phone</span>
+    </div>
+
+    <button class="staff-toggle" id="staffToggle">Staff: generate a QR code for a boat</button>
+    <div id="staffPanel">
+      <input id="staffCode" type="text" maxlength="10" placeholder="Enter a code, e.g. DOCK1" autocomplete="off" autocapitalize="characters">
+      <div id="qrCanvasWrap"></div>
+      <div id="qrCaption">Print this and stick it on the boat. Scanning it opens this page and starts tracking automatically — no typing needed.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TRACKING SCREEN ================= -->
+<div id="tracking" class="screen">
+  <div id="map"></div>
+
+  <div class="topbar">
+    <div class="who">
+      <p class="dock-name" id="dockNameLabel">Dock</p>
+      <span class="dock-code" id="dockCodeLabel">CODE</span>
+    </div>
+    <div class="topbar-actions">
+      <a id="callBtn" href="tel:+14162033000">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call office
+      </a>
+      <button id="exitBtn">End trip</button>
+    </div>
+  </div>
+
+  <button id="recenterBtn" class="locate-btn" title="Center on me">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+  </button>
+
+  <button id="gridToggleBtn" class="locate-btn" title="Toggle chart grid">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0B2545" stroke-width="2"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+  </button>
+
+  <div id="hud">
+    <div class="compass-wrap">
+      <svg id="compassSvg" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="46" fill="#fbf8ee" stroke="#cfc7a8" stroke-width="2"/>
+        <text x="50" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5a6672">N</text>
+        <text x="50" y="93" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5a6672">S</text>
+        <text x="90" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5a6672">E</text>
+        <text x="10" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5a6672">W</text>
+        <g id="needle">
+          <polygon points="50,14 44,52 50,46 56,52" fill="#C9A64D"/>
+          <polygon points="50,86 44,52 50,58 56,52" fill="#cfc7a8"/>
+        </g>
+        <circle cx="50" cy="50" r="4" fill="#0B2545"/>
+      </svg>
+    </div>
+    <div class="hud-data">
+      <div class="hud-row">
+        <span class="hud-label">Bearing to dock</span>
+        <span class="hud-value" id="bearingVal">--&deg;</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">Distance</span>
+        <span class="hud-value big" id="distVal">-- m</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">Time to return</span>
+        <span class="hud-value" id="etaVal">--</span>
+      </div>
+      <div class="hud-row">
+        <span class="hud-label">Your position</span>
+        <span class="hud-value coords" id="coordsVal">--</span>
+      </div>
+      <span class="hud-label">Signal</span><br>
+      <span id="statusPill" class="pill-ok">Locating&hellip;</span>
+      <div id="boundaryNote">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        Past our 1 nautical mile boundary — please head back
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
