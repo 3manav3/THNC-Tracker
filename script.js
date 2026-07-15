@@ -43,14 +43,14 @@ const RESTRICTED_ZONES = [
       [43.622256, -79.401972],
       [43.623891, -79.398784]
     ]
-  } /*,
+  }/*,
   {
     name: "to test",
     points: [
-      [43.638838448492706, -79.38826331269259],
-      [43.63983209277991, -79.38538202271972],
-      [43.63656230480505, -79.38863531023873],
-      [43.63707628026778, -79.38344087197783]
+       [43.638851419699016, -79.38767310346616],
+      [43.63700875484843, -79.38748759390049],
+      [43.637320904235736, -79.38351768919529],
+      [43.639226309001444, -79.38543377779413]
     ]
   }*/
 ];
@@ -58,7 +58,7 @@ const RESTRICTED_ZONES = [
 let map, dockMarker, userMarker, dockLatLng, watchId, hasCenteredOnce = false;
 let routeLine = null;
 let gridLayer = null;
-let gridEnabled = false;
+let gridEnabled = true;
 let zonesLayer = null;
 let currentZoneName = null;
 
