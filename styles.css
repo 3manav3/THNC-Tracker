@@ -33,11 +33,43 @@ body{
   justify-content:center;
   padding:24px;
   background-color:#0B2545;
-  background-image:url('assets/thnc-background.png');
-  background-size:contain;
+  background-image:url('assets/thnc-background.jpg');
+  background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
 }
+
+/* Mobile */
+@media (max-width:767px){
+    #access{
+        background-image:url("assets/thnc-background-mobile.jpg");
+    }
+
+    .pass{
+  width:50%;
+    }
+}
+
+/* Tablet */
+@media (min-width:768px) and (max-width:1023px){
+    #access{
+        background-image:url("assets/thnc-background-mobile.jpg");
+    }
+}
+
+/* Laptop/Desktop */
+@media (min-width:1024px){
+    #access{
+        background-image:url("assets/thnc-background.jpg");
+        justify-content:flex-end;
+        padding-right:8%;
+    }
+
+        .pass{
+        max-width:430px;
+    }
+}
+
 .pass{
   width:100%;
   max-width:380px;
@@ -349,18 +381,30 @@ label.field-label{
 .hud-value.coords{font-size:13px;letter-spacing:.02em;}
 
 .grid-label{
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px;
-  font-weight:700;
-  color:#0B2545;
-  background:rgba(242,236,216,0.85);
-  padding:1px 4px;
-  border-radius:2px;
-  white-space:nowrap;
-  pointer-events:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    font-weight:700;
+    color:#0B2545;
+    background:rgba(242,236,216,0.95);
+    padding:2px 6px;
+    border-radius:4px;
+    white-space:nowrap;
+    pointer-events:none;
+    box-shadow:0 1px 4px rgba(0,0,0,0.25);
 }
-.grid-label-lat{transform:translate(2px, -8px);}
-.grid-label-lng{transform:translate(-50%, -14px);}
+
+/* Latitude labels (left side) */
+.grid-label-lat{
+    transform:translate(4px, -8px);
+}
+
+/* Longitude labels (top edge, below the topbar) -
+   previously anchored to the bottom edge, which sits underneath the
+   opaque HUD panel and hid them completely. Now anchored to the map's
+   north bound and nudged down to clear the topbar gradient. */
+.grid-label-lng{
+    transform:translate(-10%, 500px);
+}
 
 #zoneWarning{
   position:absolute;
@@ -417,8 +461,8 @@ label.field-label{
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;
 }
-#recenterBtn{bottom:calc(230px + env(safe-area-inset-bottom, 0px));}
-#gridToggleBtn{bottom:calc(290px + env(safe-area-inset-bottom, 0px));}
+#recenterBtn{bottom:calc(290px + env(safe-area-inset-bottom, 0px));}
+#gridToggleBtn{bottom:calc(290px + env(safe-area-inset-bottom, 0px)); right: calc(70px);}
 #gridToggleBtn.active{background:var(--brass);}
 #gridToggleBtn.active svg{stroke:#0B2545;}
 .locate-btn svg{width:20px;height:20px;}
@@ -427,7 +471,7 @@ label.field-label{
 
 @media (min-width:640px){
   #hud{max-width:520px;left:16px;bottom:16px;}
-  #recenterBtn{left:calc(16px + 520px + 14px);}
+  #recenterBtn{left:calc(-40px + 520px + 14px);}
   #gridToggleBtn{left:calc(16px + 520px + 14px);}
 }
 

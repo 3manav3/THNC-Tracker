@@ -267,10 +267,13 @@ function drawChartGrid(){
     }).addTo(gridLayer);
   }
 
+  // Longitude lines: labels anchored to the NORTH (top) edge, not south —
+  // the bottom of the map sits under the opaque HUD panel, which was
+  // hiding these labels completely even though they were being drawn.
   const startLng = Math.ceil(west / step) * step;
   for (let lng = startLng; lng <= east; lng += step){
     L.polyline([[south, lng], [north, lng]], lineStyle).addTo(gridLayer);
-    L.marker([south, lng], {
+    L.marker([north, lng], {
       icon: coordLabel(lng.toFixed(decimals), 'grid-label-lng'),
       interactive: false
     }).addTo(gridLayer);
