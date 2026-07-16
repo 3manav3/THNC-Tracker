@@ -46,9 +46,27 @@ body{
     }
 
     .pass{
-  width:50%;
+        width:78%;
+        padding:22px 18px 18px;
     }
+    .eyebrow{font-size:9px;}
+    h1.brand{font-size:21px;}
+    .sub{font-size:11px;margin-bottom:18px;}
+    label.field-label{font-size:9px;margin-bottom:6px;}
+    #codeInput{font-size:17px;padding:10px 12px;}
+    #goBtn{font-size:12px;padding:11px;margin-top:12px;}
+    #accessError{font-size:11px;}
+    .pass-footer{font-size:10px;margin-top:18px;padding-top:14px;}
+    .staff-toggle{font-size:9px;margin-top:10px;}
+    #qrCaption{font-size:9px;}
+    #dockListWrap{margin-top:14px;padding-top:14px;}
+    .dock-list-title{font-size:9px;margin-bottom:8px;}
+    #dockList{gap:6px;}
+    #dockList li{padding:8px 10px;min-height:36px;}
+    .dock-list-code{font-size:11px;}
+    .dock-list-name{font-size:10px;}
 }
+
 
 /* Tablet */
 @media (min-width:768px) and (max-width:1023px){
@@ -403,7 +421,7 @@ label.field-label{
    opaque HUD panel and hid them completely. Now anchored to the map's
    north bound and nudged down to clear the topbar gradient. */
 .grid-label-lng{
-    transform:translate(-10%, 500px);
+    transform:translate(-50%, 68px);
 }
 
 #zoneWarning{
