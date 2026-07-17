@@ -28,26 +28,137 @@ body{
 
 /* ---------- ACCESS SCREEN ---------- */
 #access{
+  position:relative;
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
+  gap:22px;
   padding:24px;
   background-color:#0B2545;
-  background-image:url('assets/thnc-background.jpg');
+  background-image:url('assets/thnc-background.png');
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
 }
 
-/* Mobile */
+.right-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  width:100%;
+}
+
+/* Paragraph that sits outside the card — desktop only, see the 1024px+ media query below */
+.side-info{
+  display:none;
+  max-width:420px;
+}
+.company-blurb{
+  margin:0;
+  color:#fff;
+  font-size:1px;
+  font-weight:100;
+  line-height:1.6;
+  text-align:center;
+  text-shadow:0 1px 10px rgba(0,0,0,0.8), 0 0 3px rgba(0,0,0,0.6);
+}
+
+/* Presented By / Presented To + website link, now sits right under the card */
+.credits-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  max-width:380px;
+  font-family:'Inter',sans-serif;
+  color:#fff;
+  text-shadow:0 1px 8px rgba(0,0,0,0.85);
+}
+.credits-left{
+  display:flex;
+  gap:12px;
+}
+.credits-item{
+  display:flex;
+  flex-direction:column;
+  line-height:1.2;
+}
+.credits-label{
+  font-size:7px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  opacity:.85;
+}
+.credits-value{
+  font-size:8px;
+  font-weight:600;
+}
+.credits-right{
+  font-size:8px;
+  font-weight:600;
+  text-align:right;
+  white-space:nowrap;
+  color:#fff;
+  text-decoration:underline;
+}
+
+/* Company header — logo + name, shown at the top of the pass card on every device */
+.company-header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin:-6px 0 18px;
+}
+
+.company-logo{
+    width:46px;
+    height:46px;
+    object-fit:contain;
+    flex-shrink:0;
+}
+
+.company-name{
+    display:flex;
+    flex-direction:column;
+    line-height:1;
+}
+
+.company-name h5{
+    margin:0;
+    font-size:11px;
+    font-weight:600;
+    color:#1d3551;
+}
+
+.company-name h3{
+    margin:2px 0 0;
+    font-size:24px;
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    letter-spacing:.04em;
+    color:#1d3551;
+}
+
+/* Mobile only */
 @media (max-width:767px){
+
     #access{
-        background-image:url("assets/thnc-background-mobile.jpg");
+        background-image:url("assets/thnc-background-mobile.png");
+        gap:16px;
     }
+
+    .credits-bar{max-width:78%;}
+    .credits-label{font-size:6px;}
+    .credits-value{font-size:7px;}
+    .credits-right{font-size:7px;}
 
     .pass{
         width:78%;
-        padding:22px 18px 18px;
+        padding:18px 18px 18px;
     }
     .eyebrow{font-size:9px;}
     h1.brand{font-size:21px;}
@@ -71,20 +182,47 @@ body{
 /* Tablet */
 @media (min-width:768px) and (max-width:1023px){
     #access{
-        background-image:url("assets/thnc-background-mobile.jpg");
+        background-image:url("assets/thnc-background-mobile.png");
     }
 }
 
 /* Laptop/Desktop */
 @media (min-width:1024px){
     #access{
-        background-image:url("assets/thnc-background.jpg");
+        background-image:url("assets/thnc-background.png");
+        flex-direction:row;
+        align-items:center;
         justify-content:flex-end;
-        padding-right:8%;
+        padding:0 8%;
+        gap:0;
     }
 
-        .pass{
+    .side-info{
+        display:block;
+        position:absolute;
+        left:6%;
+        bottom:36px;
+        max-width:600px;
+    }
+    .company-blurb{
+        text-align:left;
+        font-size:13px;
+        font-family:'Trebuchet MS', sans-serif;
+    }
+
+    .right-col{
+        width:auto;
+        align-items:stretch;
+        flex:0 0 auto;
+    }
+    .credits-bar{max-width:430px;}
+    .credits-label{font-size:9px;}
+    .credits-value{font-size:11px;}
+    .credits-right{font-size:11px;}
+
+    .pass{
         max-width:430px;
+        flex:0 0 auto;
     }
 }
 
@@ -116,6 +254,7 @@ body{
 }
 h1.brand{
   font-family:'Oswald',sans-serif;
+  color:#0B2545;
   font-weight:700;
   font-size:28px;
   letter-spacing:.01em;

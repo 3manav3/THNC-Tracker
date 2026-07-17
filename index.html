@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>Find My Way Back — Dock Tracker</title>
+<title>Find Your Way Back — Dock Tracker</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,9 +13,22 @@
 
 <!-- ================= ACCESS SCREEN ================= -->
 <div id="access" class="screen active">
-  <div class="pass">
-    <div class="eyebrow">THNC Tracker</div>
-    <h1 class="brand">Find My Way Back</h1>
+
+  <div class="side-info">
+    <p class="company-blurb">Toronto Harbour Nautical Centre provides affordable, accessible boating for all, from absolute beginners to offshore-bound adventurers. With a history dating back to the 1980s as Harbourside Sailing, we are proud to be one of Toronto&rsquo;s longest-standing boating schools and club.</p>
+  </div>
+
+  <div class="right-col">
+    <div class="pass">
+    <div class="company-header mobile-only">
+    <img src="assets/logo.png" alt="THNC Logo" class="company-logo">
+
+    <div class="company-name">
+        <h5>Toronto Harbour Nautical Centre</h5>
+        <h3>DOCK TRACKER</h3>
+    </div>
+</div>
+    <h1 class="brand">Find Your Way Back</h1>
     <p class="sub">Pick your dock code from the list below. You'll be able to see both your location and the dock's location at all times while you're on the water.</p>
 
     <label class="field-label" for="codeInput">Dock code</label>
@@ -40,6 +53,22 @@
       <div id="qrCaption">Print this and stick it on the boat / clipboard. Scanning it opens this page and starts tracking automatically.</div>
     </div>
   </div>
+
+  <div class="credits-bar">
+    <div class="credits-left">
+      <div class="credits-item">
+        <span class="credits-label">Presented By</span>
+        <span class="credits-value">MANAV SHARMA</span>
+      </div>
+      <div class="credits-item">
+        <span class="credits-label">Presented To</span>
+        <span class="credits-value">THNC</span>
+      </div>
+    </div>
+    <a class="credits-right" href="https://www.torontoharbournauticalcentre.com/" target="_blank" rel="noopener">www.torontoharbournauticalcentre.com</a>
+  </div>
+  </div>
+
 </div>
 
 <!-- ================= TRACKING SCREEN ================= -->
